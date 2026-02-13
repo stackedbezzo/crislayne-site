@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Crislayne Goncalves Studio | Beauty Studio</title>
+  <meta name="description" content="Your one-stop beauty destination — Makeup, Hair & Nails. Book your glam session today." />
+  <style>
+    :root{
+      --bg:#0b0b0f;
+      --card:#11111a;
+      --soft:#171726;
+      --text:#f5f5fb;
+      --muted:#b9b9c9;
+      --line:rgba(255,255,255,.10);
+      --accent:#d9c3a5;
+      --accent2:#ffffff;
+      --shadow: 0 18px 60px rgba(0,0,0,.55);
+      --radius: 18px;
+      --radius2: 28px;
+      --max: 1120px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      color:var(--text);
+      background:
+        radial-gradient(1200px 800px at 18% 12%, rgba(217,195,165,.18), transparent 55%),
+        radial-gradient(900px 650px at 82% 22%, rgba(255,255,255,.07), transparent 60%),
+        radial-gradient(900px 900px at 60% 90%, rgba(217,195,165,.10), transparent 55%),
+        var(--bg);
+      overflow-x:hidden;
+    }
+    a{color:inherit; text-decoration:none}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 18px;}
+    .topbar{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(10px);
+      background: linear-gradient(to bottom, rgba(11,11,15,.92), rgba(11,11,15,.65));
+      border-bottom:1px solid var(--line);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 0;
+      gap:12px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px; min-width:220px;
+    }
+    .logo{
+      width:38px; height:38px; border-radius:50%;
+      border:1px solid var(--line);
+      display:grid; place-items:center;
+      background: linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.03));
+      box-shadow: 0 10px 30px rgba(0,0,0,.35);
+      position:relative;
+      overflow:hidden;
+    }
+    .logo::after{
+      content:"";
+      position:absolute; inset:-40%;
+      background: radial-gradient(circle at 30% 30%, rgba(217,195,165,.55), transparent 60%);
+      transform: rotate(12deg);
+    }
+    .brand h1{
+      font-size:14px; margin:0; letter-spacing:.18em; text-transform:uppercase;
+      line-height:1.2;
+    }
+    .brand span{
+      display:block;
+      font-size:12px; color:var(--muted); letter-spacing:.12em; text-transform:uppercase;
+      margin-top:4px;
+    }
+    .links{
+      display:flex; gap:16px; align-items:center;
+    }
+    .links a{
+      color:var(--muted);
+      font-size:13px;
+      padding:10px 10px;
+      border-radius:12px;
+      transition:.2s ease;
+    }
+    .links a:hover{color:var(--text); background:rgba(255,255,255,.06)}
+    .cta{
+      display:flex; gap:10px; align-items:center;
+    }
+    .btn{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      padding:10px 14px;
+      border-radius:14px;
+      font-size:13px;
+      letter-spacing:.08em;
+      text-transform:uppercase;
+      display:inline-flex; align-items:center; gap:10px;
+      transition:.2s ease;
+      cursor:pointer;
+      user-select:none;
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.09)}
+    .btn.primary{
+      border-color: rgba(217,195,165,.55);
+      background: linear-gradient(180deg, rgba(217,195,165,.24), rgba(217,195,165,.10));
+      box-shadow: 0 18px 50px rgba(217,195,165,.15);
+    }
+    .hamburger{
+      display:none;
+      width:44px; height:44px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      align-items:center; justify-content:center;
+      cursor:pointer;
+    }
+    .hamburger span{
+      width:18px; height:2px; background:var(--text); display:block; position:relative;
+    }
+    .hamburger span::before,.hamburger span::after{
+      content:"";
+      position:absolute; left:0;
+      width:18px; height:2px; background:var(--text);
+    }
+    .hamburger span::before{top:-6px}
+    .hamburger span::after{top:6px}
+
+    .mobileMenu{
+      display:none;
+      border-top:1px solid var(--line);
+      padding:10px 0 16px;
+    }
+    .mobileMenu a{
+      display:block;
+      padding:12px 12px;
+      border-radius:14px;
+      color:var(--muted);
+    }
+    .mobileMenu a:hover{background:rgba(255,255,255,.06); color:var(--text)}
+    .mobileMenu .row{display:grid; gap:8px;}
+
+    .hero{padding:34px 0 18px;}
+    .heroGrid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    .card{
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .card.pad{padding:26px}
+    .kicker{
+      color:var(--accent);
+      font-family: var(--mono);
+      font-size:12px;
+      letter-spacing:.18em;
+      text-transform:uppercase;
+      opacity:.95;
+    }
+    .headline{
+      font-size:44px;
+      line-height:1.05;
+      margin:10px 0 12px;
+      letter-spacing:-.02em;
+    }
+    .sub{
+      color:var(--muted);
+      font-size:16px;
+      line-height:1.6;
+      margin:0 0 18px;
+      max-width:52ch;
+    }
+    .pillRow{display:flex; flex-wrap:wrap; gap:10px; margin:12px 0 20px;}
+    .pill{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius: 999px;
+      font-size:12px;
+      letter-spacing:.10em;
+      text-transform:uppercase;
+    }
+    .heroBtns{display:flex; gap:12px; flex-wrap:wrap; margin-top:6px;}
+    .mini{display:grid; grid-template-rows: auto 1fr;}
+    .miniTop{
+      padding:18px 18px 0;
+      display:flex; justify-content:space-between; align-items:flex-start;
+      gap:12px;
+    }
+    .miniTop .tag{color:var(--muted); font-size:12px; letter-spacing:.12em; text-transform:uppercase;}
+    .handle{
+      font-family:var(--mono);
+      font-size:12px;
+      letter-spacing:.12em;
+      padding:8px 10px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      background: rgba(255,255,255,.05);
+      color:var(--text);
+    }
+    .miniBody{padding:16px 18px 18px; display:grid; gap:12px;}
+    .statGrid{display:grid; grid-template-columns: 1fr 1fr; gap:10px;}
+    .stat{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      border-radius: var(--radius);
+      padding:12px;
+    }
+    .stat b{display:block; font-size:18px; letter-spacing:.02em}
+    .stat span{color:var(--muted); font-size:12px; letter-spacing:.12em; text-transform:uppercase}
+    .quote{
+      border:1px solid rgba(217,195,165,.35);
+      background: linear-gradient(180deg, rgba(217,195,165,.12), rgba(255,255,255,.02));
+      border-radius: var(--radius2);
+      padding:14px 14px;
+      color: var(--text);
+      font-size:14px;
+      line-height:1.5;
+    }
+
+    section{padding:18px 0}
+    .sectionHead{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin:4px 0 12px;}
+    .sectionHead h2{margin:0; font-size:22px; letter-spacing:-.01em;}
+    .sectionHead p{margin:0; color:var(--muted); font-size:13px; max-width:60ch;}
+    .grid3{display:grid; grid-template-columns: repeat(3, 1fr); gap:12px;}
+    .service{padding:18px; border-radius: var(--radius2);}
+    .service h3{margin:8px 0 6px; font-size:16px}
+    .service p{margin:0; color:var(--muted); font-size:13px; line-height:1.55}
+    .icon{
+      width:44px; height:44px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.05);
+      display:grid; place-items:center;
+      font-size:18px;
+    }
+    .service ul{margin:12px 0 0; padding:0; list-style:none; display:grid; gap:8px; color:var(--muted); font-size:13px;}
+    .service li{display:flex; gap:10px; align-items:flex-start;}
+    .dot{width:7px; height:7px; border-radius:999px; background: var(--accent); margin-top:7px; flex:0 0 auto; box-shadow: 0 0 0 6px rgba(217,195,165,.12);}
+
+    .gallery{display:grid; grid-template-columns: 1.2fr .8fr; gap:12px;}
+    .galleryLeft{padding:18px;}
+    .shots{display:grid; grid-template-columns: repeat(3,1fr); gap:10px; margin-top:12px;}
+    .shot{
+      aspect-ratio: 1 / 1.1;
+      border-radius: 18px;
+      border:1px solid var(--line);
+      background:
+        radial-gradient(220px 160px at 30% 25%, rgba(217,195,165,.30), transparent 60%),
+        linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      overflow:hidden;
+      position:relative;
+    }
+    .shot span{
+      position:absolute; left:10px; bottom:10px;
+      font-size:11px; color:rgba(255,255,255,.78);
+      letter-spacing:.12em; text-transform:uppercase;
+      background: rgba(0,0,0,.35);
+      padding:6px 8px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .galleryRight{padding:18px; display:grid; gap:10px}
+    .list{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      border-radius: var(--radius2);
+      padding:14px;
+    }
+    .list h4{margin:0 0 10px; font-size:14px; letter-spacing:.08em; text-transform:uppercase}
+    .list .row{
+      display:flex; justify-content:space-between; gap:12px;
+      padding:10px 0;
+      border-top:1px solid rgba(255,255,255,.08);
+      color:var(--muted);
+      font-size:13px;
+    }
+    .list .row:first-of-type{border-top:none}
+    .list .row b{color:var(--text); font-weight:600}
+
+    .testGrid{display:grid; grid-template-columns: repeat(3, 1fr); gap:12px;}
+    .test{padding:18px;}
+    .test p{margin:0; color:var(--muted); line-height:1.6; font-size:13px}
+    .test .who{
+      margin-top:12px;
+      display:flex; justify-content:space-between; align-items:center;
+      color:rgba(255,255,255,.85);
+      font-size:12px;
+      letter-spacing:.10em;
+      text-transform:uppercase;
+    }
+
+    .contact{display:grid; grid-template-columns: 1fr 1fr; gap:12px;}
+    form{display:grid; gap:10px;}
+    input, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(0,0,0,.25);
+      color:var(--text);
+      outline:none;
+      font-size:14px;
+    }
+    textarea{min-height:120px; resize:vertical}
+    input:focus, textarea:focus{border-color: rgba(217,195,165,.55); box-shadow: 0 0 0 6px rgba(217,195,165,.10)}
+    .fine{color:var(--muted); font-size:12px; line-height:1.5;}
+
+    footer{
+      padding:22px 0 34px;
+      color:var(--muted);
+      font-size:12px;
+      border-top:1px solid var(--line);
+      margin-top:14px;
+    }
+    .foot{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; align-items:center;}
+
+    @media (max-width: 920px){
+      .heroGrid{grid-template-columns: 1fr;}
+      .gallery{grid-template-columns: 1fr;}
+      .contact{grid-template-columns: 1fr;}
+      .grid3{grid-template-columns: 1fr;}
+      .testGrid{grid-template-columns: 1fr;}
+      .shots{grid-template-columns: repeat(2, 1fr);}
+      .headline{font-size:38px}
+    }
+    @media (max-width: 720px){
+      .links{display:none}
+      .hamburger{display:flex}
+      .headline{font-size:34px}
+      .brand{min-width:auto}
+      .shots{grid-template-columns: 1fr 1fr;}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <div class="nav">
+        <a class="brand" href="#top">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <h1>Crislayne Goncalves Studio</h1>
+            <span>Beauty • Cosmetic • Personal Care</span>
+          </div>
+        </a>
+
+        <div class="links" aria-label="Primary navigation">
+          <a href="#services">Services</a>
+          <a href="#gallery">Work</a>
+          <a href="#testimonials">Reviews</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+        <div class="cta">
+          <a class="btn" href="https://instagram.com/crislayne_goncalvesstudio" target="_blank" rel="noreferrer">Instagram</a>
+          <a class="btn primary" href="#book">Book Now</a>
+          <button class="hamburger" id="hamburger" aria-label="Open menu"><span></span></button>
+        </div>
+      </div>
+
+      <div class="mobileMenu" id="mobileMenu">
+        <div class="row">
+          <a href="#services">Services</a>
+          <a href="#gallery">Work</a>
+          <a href="#testimonials">Reviews</a>
+          <a href="#contact">Contact</a>
+          <a href="#book">Book Now</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main id="top" class="wrap hero">
+    <div class="heroGrid">
+      <div class="card pad">
+        <div class="kicker">Your one-stop beauty destination</div>
+        <h2 class="headline">Makeup, Hair & Nails — done with luxury care.</h2>
+        <p class="sub">
+          Elevate your style with a clean, professional beauty experience.
+          Tap “Book Now” to schedule your glam session.
+        </p>
+
+        <div class="pillRow" aria-label="Highlights">
+          <div class="pill">makeup</div>
+          <div class="pill">hair</div>
+          <div class="pill">nails</div>
+          <div class="pill">appointments</div>
+        </div>
+
+        <div class="heroBtns" id="book">
+          <a class="btn primary" href="https://calendly.com/" target="_blank" rel="noreferrer">Book a Session</a>
+          <a class="btn" href="#contact">Ask a Question</a>
+        </div>
+
+        <p class="fine" style="margin-top:14px;">
+          * Replace the booking link above with her real scheduler (Square Appointments / Booksy / GlossGenius).
+        </p>
+      </div>
+
+      <div class="card mini">
+        <div class="miniTop">
+          <div>
+            <div class="tag">Instagram</div>
+            <div class="handle">@crislayne_goncalvesstudio</div>
+          </div>
+          <div class="tag">Studio</div>
+        </div>
+
+        <div class="miniBody">
+          <div class="statGrid" aria-label="Social proof">
+            <div class="stat">
+              <b>802+</b>
+              <span>followers</span>
+            </div>
+            <div class="stat">
+              <b>Beauty</b>
+              <span>category</span>
+            </div>
+          </div>
+
+          <div class="quote">
+            “Book your glam session today.”<br/>
+            <span style="color:var(--muted); font-size:12px;">— Crislayne Goncalves Studio</span>
+          </div>
+
+          <div class="list">
+            <h4>Quick Info</h4>
+            <div class="row"><b>Hours</b><span>By appointment</span></div>
+            <div class="row"><b>Location</b><span>City / Area</span></div>
+            <div class="row"><b>Contact</b><span>DM or Form</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <section id="services">
+    <div class="wrap">
+      <div class="sectionHead">
+        <div>
+          <h2>Services</h2>
+          <p>Clean options that match her bio: makeup, hair, and nails — easy to understand and book.</p>
+        </div>
+      </div>
+
+      <div class="grid3">
+        <div class="card service">
+          <div class="icon">💄</div>
+          <h3>Makeup</h3>
+          <p>Soft glam, full glam, events, and photoshoots.</p>
+          <ul>
+            <li><span class="dot"></span><span>Soft glam / full glam</span></li>
+            <li><span class="dot"></span><span>Bridal / events</span></li>
+            <li><span class="dot"></span><span>Photoshoot ready</span></li>
+          </ul>
+        </div>
+
+        <div class="card service">
+          <div class="icon">💇‍♀️</div>
+          <h3>Hair</h3>
+          <p>Style, touch-ups, and finish work for your look.</p>
+          <ul>
+            <li><span class="dot"></span><span>Styling / curls</span></li>
+            <li><span class="dot"></span><span>Install finish / touch-up</span></li>
+            <li><span class="dot"></span><span>Special occasion looks</span></li>
+          </ul>
+        </div>
+
+        <div class="card service">
+          <div class="icon">💅</div>
+          <h3>Nails</h3>
+          <p>Simple sets to detailed designs — clean and polished.</p>
+          <ul>
+            <li><span class="dot"></span><span>Classic / gel / designs</span></li>
+            <li><span class="dot"></span><span>Repairs & fills</span></li>
+            <li><span class="dot"></span><span>Custom requests</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="wrap">
+      <div class="sectionHead">
+        <div>
+          <h2>Work</h2>
+          <p>Swap these placeholders with her real photos (makeup, hair, nails). Use square images for best results.</p>
+        </div>
+      </div>
+
+      <div class="gallery">
+        <div class="card galleryLeft">
+          <div class="kicker">Portfolio</div>
+          <h3 style="margin:10px 0 6px; font-size:18px;">Signature looks</h3>
+          <p class="sub" style="font-size:14px; margin-bottom:0;">
+            The vibe is luxury + clean. Keep the best 6–9 photos only.
+          </p>
+
+          <div class="shots" aria-label="Gallery placeholders">
+            <div class="shot"><span>makeup</span></div>
+            <div class="shot"><span>hair</span></div>
+            <div class="shot"><span>nails</span></div>
+            <div class="shot"><span>glam</span></div>
+            <div class="shot"><span>details</span></div>
+            <div class="shot"><span>studio</span></div>
+          </div>
+        </div>
+
+        <div class="card galleryRight">
+          <div class="list">
+            <h4>Popular Packages</h4>
+            <div class="row"><b>Soft Glam</b><span>from $___</span></div>
+            <div class="row"><b>Full Glam</b><span>from $___</span></div>
+            <div class="row"><b>Hair Styling</b><span>from $___</span></div>
+            <div class="row"><b>Nail Set</b><span>from $___</span></div>
+          </div>
+
+          <div class="list">
+            <h4>Booking Notes</h4>
+            <div class="row"><b>Deposit</b><span>$___ (if needed)</span></div>
+            <div class="row"><b>Late Policy</b><span>___ minutes</span></div>
+            <div class="row"><b>Address</b><span>Sent after booking</span></div>
+          </div>
+
+          <a class="btn primary" href="#book" style="justify-content:center;">Book Now</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="testimonials">
+    <div class="wrap">
+      <div class="sectionHead">
+        <div>
+          <h2>Reviews</h2>
+          <p>Add 3–6 real client quotes. Short reviews look the most believable.</p>
+        </div>
+      </div>
+
+      <div class="testGrid">
+        <div class="card test">
+          <p>“Loved my glam! Super professional and the vibe was so clean.”</p>
+          <div class="who"><span>Client</span><span>★★★★★</span></div>
+        </div>
+        <div class="card test">
+          <p>“She understood the look right away. I felt expensive leaving.”</p>
+          <div class="who"><span>Client</span><span>★★★★★</span></div>
+        </div>
+        <div class="card test">
+          <p>“On time, great energy, and my makeup lasted all night.”</p>
+          <div class="who"><span>Client</span><span>★★★★★</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="sectionHead">
+        <div>
+          <h2>Contact</h2>
+          <p>Fastest is booking link. If someone has questions, this form catches leads.</p>
+        </div>
+      </div>
+
+      <div class="contact">
+        <div class="card pad">
+          <div class="kicker">Let’s book your session</div>
+          <h3 style="margin:10px 0 6px; font-size:18px;">Questions before you book?</h3>
+          <p class="sub" style="font-size:14px;">
+            Send your date, the service you want, and any inspo photo. We’ll respond ASAP.
+          </p>
+
+          <div class="list">
+            <h4>DM</h4>
+            <div class="row"><b>Instagram</b><span>@crislayne_goncalvesstudio</span></div>
+            <div class="row"><b>Email</b><span>your@email.com</span></div>
+            <div class="row"><b>Phone</b><span>(___) ___-____</span></div>
+          </div>
+        </div>
+
+        <div class="card pad">
+          <form action="https://formspree.io/f/yourFormID" method="POST">
+            <input type="text" name="name" placeholder="Your name" required />
+            <input type="email" name="email" placeholder="Your email" required />
+            <input type="text" name="service" placeholder="Service (makeup / hair / nails)" />
+            <textarea name="message" placeholder="Message (date/time, details, inspo link)"></textarea>
+            <button class="btn primary" type="submit" style="justify-content:center;">Send</button>
+            <p class="fine">
+              * Replace the Formspree link with your real one, or remove the form and use only the booking link.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap foot">
+      <div>© <span id="year"></span> Crislayne Goncalves Studio</div>
+      <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+        <a class="btn" href="https://instagram.com/crislayne_goncalvesstudio" target="_blank" rel="noreferrer">Instagram</a>
+        <a class="btn" href="#book">Book Now</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    const hamburger = document.getElementById("hamburger");
+    const mobileMenu = document.getElementById("mobileMenu");
+
+    hamburger.addEventListener("click", () => {
+      const isOpen = mobileMenu.style.display === "block";
+      mobileMenu.style.display = isOpen ? "none" : "block";
+    });
+
+    mobileMenu.querySelectorAll("a").forEach(a=>{
+      a.addEventListener("click", ()=> mobileMenu.style.display = "none");
+    });
+  </script>
+</body>
+</html>
